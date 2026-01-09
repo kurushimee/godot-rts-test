@@ -1,7 +1,21 @@
-[gd_scene load_steps=7 format=3 uid="uid://dm4oypg8j6nnm"]
+[gd_scene load_steps=11 format=3 uid="uid://dm4oypg8j6nnm"]
 
 [ext_resource type="Texture2D" uid="uid://df4sajk168e1" path="res://assets/third_party/textures/grass.jpg" id="1_pettw"]
 [ext_resource type="PackedScene" uid="uid://dqn7mwgyytecm" path="res://assets/game/entities/player_camera.tscn" id="2_a1dyf"]
+[ext_resource type="Material" uid="uid://bwc4521ohrinx" path="res://assets/static/materials/wall.tres" id="3_mnflq"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mnflq"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_7mm6b"]
+sky_material = SubResource("ProceduralSkyMaterial_mnflq")
+
+[sub_resource type="Environment" id="Environment_bnoh2"]
+background_mode = 2
+sky = SubResource("Sky_7mm6b")
+tonemap_mode = 2
+glow_enabled = true
 
 [sub_resource type="Gradient" id="Gradient_pettw"]
 colors = PackedColorArray(0.6583404, 0.6583398, 0.6583398, 1, 1, 1, 1, 1)
@@ -38,8 +52,38 @@ texture_filter = 5
 
 [node name="PlayerCamera" parent="." instance=ExtResource("2_a1dyf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 46.995)
+_movement_bounds = Vector2(100, 100)
 
-[node name="Ground" type="CSGBox3D" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_bnoh2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="World" type="Node" parent="."]
+
+[node name="Ground" type="CSGBox3D" parent="World"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-size = Vector3(100, 1, 100)
+size = Vector3(150, 1, 150)
 material = SubResource("StandardMaterial3D_6aqtu")
+
+[node name="WallLeft" type="CSGBox3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.5, 1, 0)
+size = Vector3(1, 2, 102)
+material = ExtResource("3_mnflq")
+
+[node name="WallRight" type="CSGBox3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.5, 1, 0)
+size = Vector3(1, 2, 102)
+material = ExtResource("3_mnflq")
+
+[node name="WallUp" type="CSGBox3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -50.5)
+size = Vector3(100, 2, 1)
+material = ExtResource("3_mnflq")
+
+[node name="WallDown" type="CSGBox3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 50.5)
+size = Vector3(100, 2, 1)
+material = ExtResource("3_mnflq")
