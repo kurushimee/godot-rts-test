@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://dm4oypg8j6nnm"]
+
+[ext_resource type="Texture2D" uid="uid://df4sajk168e1" path="res://assets/third_party/textures/grass.jpg" id="1_pettw"]
+[ext_resource type="PackedScene" uid="uid://dqn7mwgyytecm" path="res://assets/game/entities/player_camera.tscn" id="2_a1dyf"]
+
+[sub_resource type="Gradient" id="Gradient_pettw"]
+colors = PackedColorArray(0.6583404, 0.6583398, 0.6583398, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pettw"]
+noise_type = 3
+frequency = 0.0124
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_a1dyf"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_pettw")
+color_ramp = SubResource("Gradient_pettw")
+seamless = true
+in_3d_space = true
+normalize = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6aqtu"]
+albedo_texture = ExtResource("1_pettw")
+detail_enabled = true
+detail_blend_mode = 3
+detail_uv_layer = 1
+detail_albedo = SubResource("NoiseTexture2D_a1dyf")
+uv1_scale = Vector3(0.33, 0.33, 0.33)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 3.3145568
+uv1_world_triplanar = true
+uv2_scale = Vector3(0.01, 0.01, 0.01)
+uv2_triplanar = true
+uv2_triplanar_sharpness = 10.0
+texture_filter = 5
+
+[node name="Gym" type="Node"]
+
+[node name="PlayerCamera" parent="." instance=ExtResource("2_a1dyf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 46.995)
+
+[node name="Ground" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(100, 1, 100)
+material = SubResource("StandardMaterial3D_6aqtu")

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://gkbr22yfoorj"]
+
+[ext_resource type="Script" uid="uid://b3ll6r8xr7vpn" path="res://src/main.gd" id="1_7nwiy"]
+[ext_resource type="PackedScene" uid="uid://dm4oypg8j6nnm" path="res://assets/game/levels/gym.tscn" id="1_dk88q"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_7nwiy")
+
+[node name="Gym" parent="." instance=ExtResource("1_dk88q")]
